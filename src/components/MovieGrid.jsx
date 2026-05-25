@@ -1,14 +1,20 @@
 import { useEffect, useState } from "react";
-import { API } from "../api";
 import MovieCard from "./MovieCard";
+import { API } from "../api";
 
 function MovieGrid({ search }) {
   const [movies, setMovies] = useState([]);
 
-  useEffect(() => { console.log(API)
+  useEffect(() => {
     fetch(`${API}/movies?page=0&size=20`)
       .then((res) => res.json())
-      .then((data) => setMovies(data.content));
+      .then((data) => {
+        console.log("DATA:", data);
+        setMovies(data.content || []);
+      })
+      .catch((err) => {
+        console.error("FETCH ERROR:", err);
+      });
   }, []);
 
   const filteredMovies = movies.filter((movie) =>
@@ -16,13 +22,9 @@ function MovieGrid({ search }) {
   );
 
   if (!movies.length) {
-    return <p className="text-center text-gray-500">Loading movies...</p>;
-  }
-
-  if (!filteredMovies.length) {
     return (
-      <p className="text-center text-gray-500">
-        No movies found 😢
+      <p className="text-center text-gray-500 text-xl">
+        Loading movies...
       </p>
     );
   }
