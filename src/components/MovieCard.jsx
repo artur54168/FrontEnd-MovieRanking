@@ -14,8 +14,9 @@ function MovieCard({ movie }) {
       alert("Podaj email i wybierz ocenę ⭐");
       return;
     }
-    console.log(import.meta.env.BACKEND_URL);
+
     setLoading(true);
+
     fetch(`${API}/votes`, {
       method: "POST",
       headers: {
@@ -43,74 +44,80 @@ function MovieCard({ movie }) {
   };
 
   return (
-    <div className="group flex flex-col bg-white dark:bg-slate-900 rounded-2xl overflow-hidden border border-slate-200 dark:border-primary/10 hover:border-primary/50 transition-all duration-300">
+    <div className="group flex flex-col bg-slate-900 rounded-3xl overflow-hidden border border-slate-800 hover:border-yellow-400/50 hover:-translate-y-2 hover:shadow-2xl hover:shadow-yellow-500/10 transition-all duration-500">
 
       {/* IMAGE */}
-      <div className="relative aspect-[2/3] overflow-hidden">
-        <img
-          src={extra.image || "https://via.placeholder.com/300x450"}
-          alt={movie.title}
-          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-        />
+      <div className="relative aspect-[2/3] overflow-hidden min-h-[420px]">
 
-        {/* RATING BADGE */}
-        <div className="absolute top-3 right-3 bg-black/70 backdrop-blur px-2 py-1 rounded-lg flex items-center gap-1">
-          <span className="text-primary text-sm">★</span>
-          <span className="text-white text-xs font-bold">
+        <img
+  src={extra.image || "https://via.placeholder.com/300x450"}
+  alt={movie.title}
+  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+/>
+
+        {/* OVERLAY */}
+        <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent" />
+
+        {/* RATING */}
+        <div className="absolute top-3 right-3 bg-black/70 backdrop-blur-md px-3 py-1 rounded-xl flex items-center gap-1 border border-yellow-400/20">
+          <span className="text-yellow-400 text-sm">★</span>
+
+          <span className="text-white text-sm font-bold">
             {movie.rating?.toFixed(1) ?? "n/a"}
           </span>
         </div>
       </div>
 
       {/* CONTENT */}
-      <div className="p-4 flex flex-col gap-3 flex-1">
+      <div className="p-5 flex flex-col gap-4 flex-1">
 
         {/* TITLE */}
-        <h3 className="text-base font-bold text-black dark:text-white line-clamp-1">
+        <h3 className="text-lg font-bold text-white line-clamp-1">
           {movie.title}
         </h3>
 
         {/* DESCRIPTION */}
-        <p className="text-xs text-slate-500 dark:text-slate-400 line-clamp-3">
-          {extra.description || "No description available"}
+        <p className="text-sm text-slate-400 line-clamp-3">
+          {extra.description || "Brak opisu filmu."}
         </p>
 
         {/* STARS */}
         <div className="flex items-center gap-1 mt-auto">
           {[...Array(5)].map((_, i) => (
-            <span
+            <button
               key={i}
               onClick={() => setSelectedStars(i + 1)}
-              className={`cursor-pointer text-lg ${
+              className={`text-2xl transition-transform hover:scale-125 ${
                 i < selectedStars
-                  ? "text-primary"
-                  : "text-slate-300 dark:text-slate-600"
+                  ? "text-yellow-400"
+                  : "text-slate-600"
               }`}
             >
               ★
-            </span>
+            </button>
           ))}
         </div>
 
         {/* INPUT + BUTTON */}
         <div className="flex gap-2">
+
           <input
             type="email"
-            placeholder="Your email"
+            placeholder="Twój email"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
-            className="flex-1 bg-slate-100 dark:bg-primary/5 border border-slate-200 dark:border-primary/20 rounded-lg px-2 py-1 text-xs outline-none"
+            className="flex-1 bg-slate-800 border border-slate-700 rounded-xl px-3 py-2 text-sm text-white placeholder:text-slate-500 outline-none focus:border-yellow-400 transition"
           />
 
           <button
             onClick={submitVote}
             disabled={loading}
-            className="bg-primary text-black px-3 py-1 rounded-lg text-xs font-bold disabled:opacity-50"
+            className="bg-yellow-400 hover:bg-yellow-300 text-black px-4 py-2 rounded-xl text-sm font-bold transition disabled:opacity-50"
           >
-            {loading ? "..." : "Rate"}
+            {loading ? "..." : "Oceń"}
           </button>
-        </div>
 
+        </div>
       </div>
     </div>
   );
